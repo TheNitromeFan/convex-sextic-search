@@ -73,6 +73,10 @@ python -B -O examples/87/reference.py
 
 The [verification guide](VERIFICATION.md) lists the dependencies and commands for the candidate certificates. The [companion quartic repository](https://github.com/TheNitromeFan/convex-quartic-search) studies the same question in degree four.
 
-## Research process
+## Human and AI Contributions
 
-OpenAI’s ChatGPT and Codex assisted with the search, proofs, verification programs and documentation. The research notes have received internal review. The external Lean proof for four variables is cited separately. We have not rerun its build.
+**Human contributions.** Seokbin Lee set the research goal, directed the search for computationally tractable examples in fewer than 87 variables, and required a written proof and reproducible computational checks for each claimed example.
+
+**AI contributions.** OpenAI’s ChatGPT and Codex surveyed the literature, developed the 87-variable construction, explored smaller candidates, and drafted the proofs. They also wrote and ran the verification programs, audited the certificates, and prepared the documentation.
+
+The review was internal and AI-assisted. The four-variable theorem is independent work by Kangsu Kim. We have not rerun its Lean build.
