@@ -1,0 +1,10 @@
+block 0
+block 100
+block 200
+residual 4.563572433484541e-09
+PASS parity direction sector 0 lower bound 9 millionths
+block 0
+block 100
+block 200
+residual 4.391095202543785e-09
+PASS parity direction sector 1 lower bound 9 millionths

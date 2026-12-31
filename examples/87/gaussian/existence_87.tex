@@ -1,0 +1,202 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in,top=0.75in,bottom=0.82in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173448}
+\definecolor{teal}{HTML}{006966}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Convex non-SOS sextics in 87 variables},pdfauthor={Research note}}
+\pagestyle{empty}
+\linespread{1.045}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\head}[2]{{\small\bfseries\color{teal}SEXTIC FORMS\quad / \quad #1\hfill EXISTENCE PROOF\quad \thepage\,/\,5\par}
+\vspace{5pt}{\color{teal}\hrule height 0.7pt}\vspace{12pt}
+{\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bbvh}{\href{https://arxiv.org/pdf/2108.06312v2}{Bandeira, Boedihardjo and van Handel}}
+\begin{document}
+\head{RESULT}{Convex non-SOS sextics in 87 variables}
+\boxtext{\textbf{Theorem.} In 87 real variables there exists a convex homogeneous sextic that is not a sum of squares of real polynomials. This argument proves existence and leaves the coefficients undetermined.}
+\sub{A random construction and a separating functional}
+Identify degree-$j$ forms with their unique symmetric tensors $A$ via $A(x)=A[x^j]$, where the brackets denote multilinear contraction. Use Frobenius inner products. Put $n=87$, $D=\binom{n+5}{6}$, $N=\binom{n+2}{3}$, and $R(x)=\norm x^6$. Group the first and last three slots of a sextic tensor $A$ into a self-adjoint matrix $X_A$ on $\Sym^3\R^n$ of dimension $N$. This operation preserves Frobenius norms. For cubic forms $q$ we have
+\[
+ \ip{q}{X_A q}=\ip{A}{q\otimes q}=\ip{A}{q^2},
+ \qquad \Tr X_A=\ip{A}{R}.
+\]
+Indeed, $q^2$ is the symmetrization of $q\otimes q$, and the trace contracts three pairs, since $X_A$ vanishes on nonsymmetric directions in the full tensor space.
+
+The tensor of $R$ is the average of the 15 pairings of six slots into Kronecker deltas. For a standard normal vector $g$, $\E g^{\otimes6}=15R$. Consequently,
+\[
+ B=\norm R_F^2=\E\norm g^6/15=n(n+2)(n+4)/15.
+\]
+Six pairings connect all three slots across the two cubics. The other nine trace two indices in each cubic. Thus with $(\Tr q)_i=\sum_j q_{ijj}$ we have
+\[
+ \ip{q}{X_R q}=(6\norm q_F^2+9\norm{\Tr q}^2)/15\ge(2/5)\norm q_F^2.
+\]
+Let $G$ be a standard Gaussian on the space of traceless sextic tensors, meaning independent standard normal coordinates in an orthonormal basis. This is the space of harmonic sextics. The trace map is surjective since its adjoint is multiplication by $\norm x^2$, so the dimension is $T=D-\binom{n+3}{4}$. In particular $\ip{G}{R}=0$.
+
+For unit vectors $x,y$ let $d(x,y)=1+4(x^\top y)^2$. Define
+\[
+ m=\lambda_{\max}(X_G),\quad h=\max_{x,y}\frac{-G[x^4y^2]}{d(x,y)},\quad
+ F=5hR+G,\quad L=mR-\tfrac25G.
+\]
+Here $m\ge0$ by the trace identity and $h\ge0$ by taking $y=x$ and using $\E_gG[g^6]=0$. The Hessian satisfies
+\[
+ y^\top\nabla^2F(x)y=30\big(h d(x,y)+G[x^4y^2]\big)\ge0
+\]
+on the unit spheres and hence everywhere. Also $X_L\succeq0$ by the lower bound for $X_R$. This makes $L$ nonnegative on cubic squares.
+\newpage
+\head{SEPARATION}{Reducing the proof to two estimates}
+Suppose all convex sextics in $n$ variables were SOS. Only homogeneous cubics are needed in any SOS representation of a sextic, because the lowest and highest degrees of a sum of real squares cannot cancel. Thus
+\[
+ 0\le\ip{L}{F}=5Bmh-\tfrac25\norm G_F^2.
+\]
+Take square roots, average, and use Cauchy--Schwarz. For $\rho=\norm G_F$ we obtain
+\[
+ T-1<\frac{T^2}{T+1}\le(\E\rho)^2
+       \le\tfrac{25}{2}B\,(\E m)(\E h).
+\]
+Indeed, $(\E\rho^2)^2\le\E\rho\,\E\rho^3$ and the chi density gives $\E\rho^2=T$ and $\E\rho^3=(T+1)\E\rho$. The proof will contradict this inequality.
+\sub{Matrix parameters}
+Write $X=X_G=\sum_j g_j A_j$ where $g_j$ are independent standard normals and $A_j$ are the matrices of an orthonormal basis of traceless sextics. In the notation of \bbvh, \emph{Matrix Concentration Inequalities and Free Probability}, arXiv:2108.06312v2, define
+\[
+ \sigma^2=\norm{\E X^2}_{\op},\qquad
+ v^2=\norm{\operatorname{Cov}(\operatorname{vec}X)}_{\op},\qquad S=D/N.
+\]
+The covariance is an orthogonal projector by isometry, hence $v^2\le1$. Completing $G$ to a standard Gaussian on all of $\Sym^6\R^n$ by adding independent coordinates only increases the expected matrix square in semidefinite order.
+
+To evaluate this square for the full Gaussian, index the orthonormal cubic basis by multiplicities $\alpha$ with $|\alpha|=3$. Each vector is the normalized sum of tensor words with those multiplicities. The $(\alpha,\beta)$ matrix entry is a standard Gaussian indexed by $\alpha+\beta$, multiplied by
+\[
+ \sqrt{\frac{\binom3\alpha\binom3\beta}{\binom6{\alpha+\beta}}}
+ =\sqrt{\frac1{20}\prod_i\binom{\alpha_i+\beta_i}{\beta_i}} .
+\]
+Two different rows at fixed $\beta$ use independent Gaussian coordinates. The expected square is therefore diagonal. The generating function of row variances gives its diagonal entry as
+\[
+ \frac1{20}[z^3]\prod_i(1-z)^{-\alpha_i-1}
+ =\frac1{20}\binom{n+5}{3}=\frac DN=S.
+\]
+Thus $\sigma^2\le S$. These estimates enter the interpolated moment calculation on page 3.
+\boxtext{The matrix controls the separating functional. The second estimate bounds the curvature required to make the random sextic convex. Pages 4 and 5 exploit harmonicity to obtain the latter estimate.}
+\newpage
+\head{SPECTRAL ESTIMATE}{Bounding the top eigenvalue}
+Use normalized trace $\tr$ throughout this page. We use the interpolation of \bbvh\ (BBvH), Section 5.2, retaining the count in the proof of Lemma 5.4 and integrating the moment recursion directly.
+
+For replica size $b$, let $M_{r,b}(q)=\E\tr (X_q^b)^{2r}$ for the matrix of BBvH (5.1). This matrix sums $A_j\otimes(\sqrt q\,D_j^b+\sqrt{1-q}\,G_j^b)$, with the independent diagonal Gaussian and real symmetric Gaussian matrices normalized there. At $q=1$ the moment equals $\E\tr X^{2r}$. At $q=0$ it converges, as $b\to\infty$, to the free moment $U_r$ by their Corollary 4.4. We have $M_{0,b}=1$, $M_{1,b}\le S$ since the matrix variance is unchanged.
+
+For $r\ge2$ the proof of their Lemma 5.4, followed by Proposition 4.6 and Lemma 5.5, gives
+\[
+ M'_{r,b}(q)\le r\binom{2r-1}{3} S
+ \left(q+\sqrt{2/b}+(1-q)2/b\right)M_{r-2,b}(q).
+\]
+Specifically, the last sum in the proof on p.~33 is $\sum_{i=1}^{2r-3}i(2r-2-i)=\binom{2r-1}{3}$ before relaxation to $4r^3/3$. The three alignment terms there are bounded by $\sigma^2v^2$ times $1,\sqrt{2/b},2/b$, respectively. This uses the self-adjoint model.
+
+By BBvH (4.2), $U_r$ sums over $\Cat_r=\binom{2r}{r}/(r+1)$ noncrossing pairings of $2r$ factors. Each pair receives a common index. A single pairing contributes at most $S^r$ in absolute value. Split at the partner of the first slot. The sum $Y$ inside that pair becomes $\Phi(Y)=\sum_jA_j Y A_j$ and multiplies the outside sum. Since $\sum_j A_j^2=\E X^2$, Cauchy--Schwarz on $u^\top\Phi(Y)w$ gives $\norm{\Phi(Y)}_{\op}\le S\norm Y_{\op}$. Induct from the empty product and then take normalized trace.
+
+Integrate the derivative inequality successively from $0$ to $q$. For $j$ nested integrals with the same nonnegative integrand factor, the ordered simplex contributes $1/j!$ times the $j$th power of its integral. At $q=1$ that integral tends to $1/2$ for the parenthesized expression. Taking $b\to\infty$ in this finite upper bound yields
+\[
+ \E\tr X^{2p}\le W_p:=
+ \sum_{j=0}^{\lfloor p/2\rfloor}
+ \frac{\Cat_{p-2j}S^{p-2j}}{j!}
+ \prod_{i=0}^{j-1}\left[\frac S2(p-2i)\binom{2p-4i-1}{3}\right].
+\]
+Since $X$ has the same law as $-X$, the expected sum of the $2p$ powers of the positive eigenvalues is half the expected total. Since $m\ge0$, this gives
+\[
+ \E m\le(NW_{28}/2)^{1/56}<183.55
+ \qquad (N=113\,564,\ S=6279).
+\]
+\newpage
+\head{CURVATURE ESTIMATE}{Harmonic variance and local averaging}
+For unit vectors $x,y$, set $H(x,y)=-G[x^4y^2]/d(x,y)$. We first show
+\[
+ \Var H(x,y)\le\gamma/15,\qquad \gamma=49\,740/53\,599 .
+\]
+The covariance kernel of $G$ on arbitrary vectors $z,w$ is
+\[
+ K(z,w)=\sum_{j=0}^3 a_j (z^\top w)^{6-2j}(\norm z^2\norm w^2)^j,
+ \qquad
+ a_0=1,\quad a_j=-\frac{(8-2j)(7-2j)}{2j(n+10-2j)}a_{j-1}.
+\]
+Indeed the recurrence makes $\Delta_z K=0$ by direct differentiation. The correction to $(z^\top w)^6$ is a multiple of $\norm z^2$, hence orthogonal to the harmonic subspace. This gives precisely the projected Gaussian covariance kernel.
+
+Let $t=(x^\top y)^2$. The coefficient of $a^2 b^2$ in $K(x+ay,x+by)$ is $225\Var G[x^4y^2]$. The four terms before multiplication by $a_j$ have coefficients on $1,t,t^2$ equal to the rows of
+\[
+ \begin{pmatrix}15&120&90\\7&116&102\\5&100&120\\9&72&144\end{pmatrix}.
+\]
+Taking the weighted sum gives coefficients bounded termwise by $15\gamma(1,8,16)$. Dividing by $225(1+4t)^2$ proves the variance bound.
+
+\sub{Averaging near a maximizer}
+Fix $G$ and choose unit vectors $x,y$ attaining $h$. Start with the uniform probability $\omega$ on pairs of unit vectors $u,v$. Define $A=(u^\top x)^2$, $C=(v^\top y)^2$. Let $\nu$ have density $A^k C^l/(Z_k Z_l)$ relative to $\omega$, where
+\[
+ k=12n,\quad l=6n,\quad Z_j=\prod_{i=0}^{j-1}\frac{2i+1}{n+2i},
+ \quad r_j=\frac{2j}{n+2j},\quad s=r_k\frac{2k-2}{n+2k+2}.
+\]
+Under $\omega$ each squared projection is beta distributed with parameters $1/2,(n-1)/2$, by normalizing a standard Gaussian vector. Power weighting adds $j$ to the first parameter. This yields the constants $Z_j$ and gives $\E_\nu uu^\top=r_k xx^\top+(1-r_k)I/n$, with the analogous formula for $v$. Thus, setting $a_*=1+4(1-r_k r_l)/n$,
+\[
+ \mu=\E_\nu d(u,v)=a_*+4r_k r_l t\le a_* d(x,y).
+\]
+Tracelessness gives $\E_\nu G[u^4v^2]=s r_l G[x^4 y^2]$. Indeed, conditioning on $A$, the component perpendicular to $x$ has uniform direction in dimension $n-1$. Its second and fourth moments are the identity divided by $n-1$ and the sum of the three delta pairings divided by $(n-1)(n+1)$, by Gaussian normalization. Traces vanish, so the resulting fourth-order factor is
+\[
+ \E_\nu\left[A^2-\frac{6A(1-A)}{n-1}+\frac{3(1-A)^2}{(n-1)(n+1)}\right]=s .
+\]
+\newpage
+\head{CONCLUSION}{Entropy cost and the contradiction}
+Tilt once more by defining $d\pi/d\nu=d(u,v)/\mu$. By page 4,
+\[
+ \E_\pi H=\frac{s r_l d(x,y)}{\mu}h\ge\frac{s r_l}{a_*}h.
+\]
+Write $\KL(\pi\Vert\omega)=\E_\pi\log(d\pi/d\omega)$. For $d=d(u,v)\in[1,5]$, we have $d^2\le6d-5$. Jensen's inequality gives
+\[
+ \E_\pi\log(d/\mu)\le\log\frac{\E_\nu d^2}{\mu^2}
+ \le\log\frac{6\mu-5}{\mu^2}\le\log(9/5),
+\]
+where the last inequality is equivalent to $(3\mu-5)^2\ge0$.
+
+The conditional mean $\E_\nu[d\mid A]$ is an affine nonnegative function on $[0,1]$ since $\E_\nu[uu^\top\mid A]=Axx^\top+(1-A)(I-xx^\top)/(n-1)$. It is a nonnegative linear combination of $A$ and $1-A$. Weighting by $A$ increases its mean, whereas weighting by $1-A$ decreases it. Hence
+\[
+ \E_\pi A\le\frac{\E_\nu A^2}{\E_\nu A}=\frac{2k+3}{n+2k+2}.
+\]
+Apply the same reasoning to $C$. Jensen's inequality for $\log$ gives
+\[
+ \KL(\pi\Vert\omega)\le\log\left[\frac95
+ \prod_{j\in\{k,l\}}\frac1{Z_j}
+ \left(\frac{2j+3}{n+2j+2}\right)^j\right]<250.
+\]
+For the strict bound, the rational number inside the logarithm is smaller than $\sum_{i=0}^{320}250^i/i!$.
+
+For each $\lambda>0$, Jensen's inequality under $\pi$ applied to $e^{\lambda H}d\omega/d\pi$ yields
+\[
+ \lambda(s r_l/a_*) h\le \KL(\pi\Vert\omega)
+ +\log\int e^{\lambda H(u,v)}\,d\omega(u,v).
+\]
+The right side can be bounded independently of the maximizing pair by replacing the entropy by 250. Average over $G$, move expectation inside the logarithm for an upper bound, and use the Gaussian moment generating function with the uniform variance bound. Minimizing over $\lambda>0$ gives
+\[
+ \E h\le\frac{a_*}{s r_l}\inf_{\lambda>0}
+ \left(\frac{250}{\lambda}+\frac{\lambda\gamma}{30}\right)
+ =\frac{a_*}{s r_l}\sqrt{\frac{500\gamma}{15}}<6.585.
+\]
+\boxtext{With $B=46\,974.2$ and $T=710\,513\,166$, we have
+\[
+ \tfrac{25}2 B\cdot183.55\cdot6.585=709\,707\,792.373125<T-1 .
+\]
+This contradicts page 2. The file \texttt{verify\_87.py} checks the finite algebra and numerical inequalities with rational arithmetic.}
+\end{document}

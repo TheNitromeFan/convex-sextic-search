@@ -1,0 +1,111 @@
+"""Check a lower bound on the 64-variable normalized Hessian by stationarity."""
+from product_verify import (sex, oct, check, norm, count, basis, C, multisets, product,
+                            np, gzip, json, Path, Fraction, Counter)
+from math import comb
+
+def weights(q,mode):
+    """Check the tensor-square eigenvalues and sum coefficients on slot orbits."""
+    check(len(q)==28 and all(type(b)==int for b in q))
+    Q={(a,b,6-a-b):q[k] for k,(a,b) in enumerate((a,b) for a in range(7) for b in range(7-a))}
+    least=None
+    for u in range(7):
+        for r in range(u+1):
+            mu=sum((-1)**i*comb(r,i)*comb(u-r,c-i)*Q[u-c,6-u,c]
+                   for c in range(u+1) for i in range(min(r,c)+1))
+            least=mu if least is None else min(least,mu)
+    print("Mode",mode,"least numerator",least,flush=True)
+    check(least>0)
+    P=Counter()
+    for (a,b,c),q0 in Q.items():
+        j=(max(a,b),min(a,b),c) if mode==2 else tuple(sorted((a,b,c),reverse=True))
+        P[j]+=comb(6,a)*comb(6-a,b)*q0
+    for (a,b,c),v in P.items():
+        yield np.array([0]*a+[1]*b+[2]*c),v
+
+def target(classes,label,k,quad):
+    cols,index=sex()
+    # An ordered list of six normalized columns determines the original coefficient.
+    L=np.full(10**6,-1,dtype=np.int32)
+    powers=10**np.arange(6)
+    for s,i in index.items():
+        L[np.array(s)@powers]=i
+    check(len(C)==27 and max(map(abs,C))<10**10)
+    H=[0]*4237
+    for mode,q in zip([2,3],quad):
+        y=mode==2
+        def extend(v,i):
+            a,b,c=[v[5]^int(t==i) for t in range(3)]
+            row=(v[0],v[1],v[2],v[4],v[3],a,b,c) if y else (v[0],v[1],v[2],v[3],a,b,c,v[4])
+            return label[row]
+        def table(col):
+            return np.array([[extend(v,i) for i in range(3)] for v in col])
+        tab=table(cols)
+        rtab=table([(0,1,d,1-d,e,1-e) if y else (0,1,d,e,1-e,1-d)
+                        for d,e in product(range(2),repeat=2)])
+        radial=np.array(list(product(range(4),repeat=6)))
+        items=list(weights(q,mode))
+        val=np.zeros((len(items),4237),dtype=np.int64)
+        for start in range(0,10**6,50000):
+            s=np.arange(start,start+50000)[:,None]//powers%10
+            i=L[np.sort(s,axis=1)@powers]
+            check(i.min()>=0)
+            z=np.array(C,dtype=np.int64)[i]*64
+            for j,(a,v) in enumerate(items):
+                np.add.at(val[j],classes(tab[s,a]),z)
+        for (a,v),h in zip(items,val):
+            d=np.bincount(classes(rtab[radial,a]),minlength=len(H))
+            for i,(u,w) in enumerate(zip(h,d)):
+                H[i]+=v*(int(u)+8*int(w)*k*10**6)
+    R=[0]*4237
+    E={label[norm(t+tuple(1-x for x in t))] for t in product(range(2),repeat=4)}
+    check(len(E)==8)
+    for s in multisets(sorted(E),6):
+        R[classes(np.array(s))]+=count(s)
+    check(sum(R)==64**4)
+    return [Fraction(32*u,2*10**28)-Fraction(2*v,16*10**6) for u,v in zip(H,R)]
+
+
+def gram(L,p,q):
+    m = 1<<24
+    check(len(L[0])<=715 and all(type(v)==int and abs(v)<(1<<50) for v in L.flat))
+    a,b = np.divmod(L.astype(np.int64),m)
+    v = a@b.T
+    return ((a@a.T)[p,q].astype(object)*(m*m)
+            +(v+v.T)[p,q].astype(object)*m+(b@b.T)[p,q].astype(object))
+
+def verify():
+    with gzip.open(Path(__file__).with_name("statbound.json.gz"),"rt") as f:
+        k,quad,matrices = json.load(f)
+    check(type(k)==int and k==4120 and len(quad)==2 and len(matrices)==84)
+
+    print("Lower bound in millionths",-k,flush=True)
+    classes,label = oct(6)
+    H = target(classes,label,k,quad)
+    table = np.full((16,16),-1,int)
+    for v in product(range(2),repeat=4):
+        for w in product(range(2),repeat=4):
+            if sum(v)+sum(w)==4:
+                table[int(''.join(map(str,v)),2),int(''.join(map(str,w)),2)] = label[norm(v+w)]
+    F = np.zeros(4237,dtype=object)
+    for u,t in enumerate(multisets(range(4),6)):
+        W = basis(t)@np.array([8,4,2,1])
+        n = len(W)
+        p,q = np.tril_indices(n)
+        L = np.array(matrices[u],dtype=object)
+        check(L.ndim==2 and L.shape[0]==n)
+        G = gram(L,p,q)*np.where(p==q,1,2).astype(object)
+        for e in product(*[(0,1) if j<2 else (0,) for j in t]):
+            V = table[W[p],np.where(e,W[q],15-W[q])]
+            check(V.min()>=0)
+            I = classes(V)
+            sign = (-1)**sum(a for a,j in zip(e,t) if j==1)
+            np.add.at(F,I,G if sign==1 else -G)
+    err = sum(abs(a-Fraction(int(b),2**88)) for a,b in zip(H,F))
+    print("Target",k,"millionths, residual",float(err))
+    check(err<Fraction(1,10**6))
+    print("PASS global lower bound",Fraction(-k,10**6))
+
+if __name__=="__main__":
+    verify()
+
+

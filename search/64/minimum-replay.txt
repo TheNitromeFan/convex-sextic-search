@@ -1,0 +1,8 @@
+Attained value 4595192483/200000000000
+Positive matrices 74 sum of orders 2345 denominator 307200000000000000000000
+Exact equality in all 310 octic classes
+PASS sharp scalar minimum 4595192483/200000000000
+Free bits 0 F 134808669940
+Free bits 1 F 50227366195
+Free bits 2 F 22975962415
+PASS equality cases

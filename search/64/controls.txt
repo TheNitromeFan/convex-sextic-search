@@ -1,0 +1,4 @@
+Positive reduced block orders [1, 1, 2, 5, 14, 41, 122]
+L(F) = 925751038691450475520
+PASS rejected the reversed sign in the separation test.
+PASS rejected the excessive curvature claim.

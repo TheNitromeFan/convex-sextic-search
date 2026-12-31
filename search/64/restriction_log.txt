@@ -1,0 +1,2 @@
+PASS restricted form is SOS, 15 scalar blocks, maximum order 26
+PASS restricted directional Hessian is not SOS, blocks 15 maximum order 74 pairing on D^2F/2 -1725100184550566640

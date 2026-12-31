@@ -1,0 +1,1 @@
+PASS exact sparse cross-check. F = 141419228364080 D^2 F = 64059920761483800

@@ -1,0 +1,29 @@
+Positive reduced block orders [1, 1, 2, 5, 14, 41, 122]
+L(F) = -925751038691450475520
+PASS  non-SOS only. Convexity remains unproved.
+Exact quotient 20515329818129512774790024166289417096663712988881/62499979348770050265474619923606073462532812500000000
+Approximation 0.0003282453855488072
+PASS upper bound for both restricted and unrestricted minima
+lower.json.gz 7 block types, 177 coefficient classes, maximum entry correction 1/3
+global.json.gz 7 block types, 177 coefficient classes, maximum entry correction 1/3
+PASS global interval [-0.013,0.19] in normalization D^2 F/(30*10^12) on unit spheres.
+PASS radius 57/100000 using the margin separately verified by verify_slice.py.
+Classes 33963 direction denominator 6553600488698085376000000000000
+Squared residual 12702615858642057824951650444602930181917377361717077713344684332041056 / 98572525374735592702431878408913897216671820793783908361568256000000000000000000000000
+Approximate norm 1.1351902198280806e-08
+PASS lower bound 0.00032820 for the fixed unit direction
+orbits 1098
+case 1 residual bound 4.4909161730036615e-11
+case 2 residual bound 3.2051488377113006e-11
+case 3 residual bound 5.3587911440572675e-11
+case 4 residual bound 3.0916529022265635e-11
+case 5 residual bound 3.042125279404033e-11
+case 6 residual bound 2.643936330449384e-11
+PASS lower bound 499/1000000
+Parameters 900000 541780765802437 -73929451390271
+Target 900000 millionths, residual 1.6708478052218368e-07
+PASS quartic concentration upper bound 900001/1000000
+blocks 60 classes 2456
+Residual upper bound (approx.) 7.291734909893502e-08
+PASS threshold 780 /1000, curvature >= 49/1000000
+PASS direction exclusion for nonpositive minimizers. Global convexity remains open.

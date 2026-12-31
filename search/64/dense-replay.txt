@@ -1,0 +1,5 @@
+PASS lower-bound constants, assuming POSITIVE and TILT
+Scalar threshold in millionths 120000
+Mode 2 least numerator 0 greatest numerator 6042590731996736
+Target 120000 millionths, residual 7.26776207987893e-08
+PASS scalar upper bound 120001/1000000

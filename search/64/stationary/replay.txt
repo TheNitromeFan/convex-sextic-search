@@ -1,0 +1,61 @@
+Verifying exact.py
+Positive reduced block orders [1, 1, 2, 5, 14, 41, 122]
+L(F) = -925751038691450475520
+PASS  non-SOS only. Convexity remains unproved.
+Verifying verify.py
+0 0 1 1 9.79
+0 1 1 2 9.79
+0 2 2 4 9.8
+0 3 2 7 9.8
+0 4 4 12 9.82
+0 5 5 19 9.97
+0 6 8 33 14.04
+1 0 1 2 14.05
+1 1 1 6 14.05
+1 2 2 15 14.05
+1 3 3 30 14.07
+1 4 4 61 14.14
+1 5 6 127 14.37
+2 0 2 7 14.38
+2 1 2 23 14.39
+2 2 4 61 14.43
+2 3 6 127 14.63
+2 4 10 294 15.56
+3 0 3 20 15.58
+3 1 3 82 15.64
+3 2 6 239 16.13
+3 3 9 589 20.18
+4 0 5 75 20.27
+4 1 5 351 21.14
+4 2 10 1026 35.46
+5 0 7 252 36.5
+5 1 7 1182 59.2
+6 0 11 909 89.92
+PASS 130 blocks with one coordinate removed. Ordered arrays 256096265048064
+PASS Euler relations. Entries of the sparse system 3185786
+Squared norm of the exact correction is below 471
+PASS first-order obstruction at bidegree (8,2)
+Verifying verify_co.py
+Parameters 150000 237116623414060 251916125733624
+Target 150000 millionths, residual 1.413392010764294e-07
+PASS squared angle upper bound 150001/1000000
+Verifying real_verify.py
+orbits 42107
+real tensor transformed
+charge 0
+charge 1
+charge 2
+charge 3
+charge 4
+charge 5
+charge 6
+error bound 1.5567064358182863e-06
+PASS. Lower bound 1/20000 for squared overlap at least 7/10
+Verifying lower8.py
+Target shift 4350 millionths, residual 2.442935477792555e-08
+PASS lower bound -4351/1000000
+Verifying product_verify.py
+case 1 residual bound 8.089252612267375e-10
+case 2 residual bound 7.137236924218527e-10
+PASS lower bound 479/1000000
+All partial results passed. The sign of the global minimum remains unresolved.

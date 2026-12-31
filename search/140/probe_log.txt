@@ -1,0 +1,9 @@
+PASS  All 16 contractions agree on the test pair. Gradient check passed.
+(4, 5, 7)  best value 6.37809835937e-05
+(4, 5, 5)  best value 6.3780983585e-05
+(4, 4, 4)  best value 6.37848533291e-05
+(3, 3, 3)  best value 7.75406525809e-05
+(2, 3, 4)  best value 0.000548421218433
+(2, 2, 2)  best value 0.00191162815323
+Lowest observed D^2F(x)[y,y] / (6 * 10^9) = 6.378098358498268e-05
+This is a numerical search only. Global convexity remains unproved.

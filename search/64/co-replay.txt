@@ -1,0 +1,3 @@
+Parameters 150000 237116623414060 251916125733624
+Target 150000 millionths, residual 1.413392010764294e-07
+PASS squared angle upper bound 150001/1000000

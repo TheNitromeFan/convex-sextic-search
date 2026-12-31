@@ -1,0 +1,5 @@
+Scalar threshold in millionths 118000
+Mode 2 least numerator 0
+Mode 3 least numerator 0
+Target 118000 millionths, residual 6.569607280894688e-08
+PASS scalar upper bound 118001/1000000

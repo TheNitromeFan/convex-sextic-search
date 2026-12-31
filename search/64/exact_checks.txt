@@ -1,0 +1,11 @@
+Positive reduced block orders [1, 1, 2, 5, 14, 41, 122]
+L(F) = -925751038691450475520
+PASS  non-SOS only. Convexity remains unproved.
+Base classes 10 leading minors by added power {0: 629, 1: 4, 11: 2, 7: 2, 24: 3}
+PASS D^2F/30 >= 100000000 * ||x||^4 ||y||^2 for support at most 3 complex coordinates, all y.
+Pairing with ||x||^2 D^2 F / 15 = -47397992555692611734272
+Positive compressed blocks 84 largest order 715
+PASS  ||x||^2 D^2 F is not SOS. This does not decide convexity.
+Pairing with ||y||^2 D^2 F / 15 = -47397974757032532486656
+Positive compressed blocks 84 largest order 1056
+PASS  ||y||^2 D^2 F is not SOS. This does not decide convexity.

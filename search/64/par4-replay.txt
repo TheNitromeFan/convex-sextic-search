@@ -1,0 +1,3 @@
+parity 4 0 degree 8 residual 1.5693487618369876e-09
+parity 4 1 degree 8 residual 1.0733119033168272e-09
+PASS four-bit parity, lower bound 9/1000000

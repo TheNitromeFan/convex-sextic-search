@@ -1,0 +1,5 @@
+sector (0, 0) blocks 28 max order 356 orbits 11864 nominal 21/100000 error < 1951/100000000000
+sector (0, 1) blocks 42 max order 192 orbits 6748 nominal 21/100000 error < 1/500000000000
+sector (1, 1) blocks 21 max order 104 orbits 1114 nominal 21/100000 error < 1/1000000000000
+Lower bound for D^2 F/(30*10^12 ||x||^4 ||y||^2) 20998049/100000000000
+PASS on the S3 x S3 fixed space for x and all real y. No unrestricted conclusion.

@@ -1,0 +1,3 @@
+L(F) = 14064612243957141675673/1411001411000000000000000000
+PASS rejected the reversed sign in the separation test.
+PASS rejected a Gram matrix with a negative eigenvalue. nonpositive pivot

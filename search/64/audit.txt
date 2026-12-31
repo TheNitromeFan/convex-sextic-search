@@ -1,0 +1,8 @@
+start 0 new minimum 0.0039900093225
+start 1 new minimum 0.0006568289756917411
+start 3 new minimum 0.00046712301120765135
+start 5 new minimum 0.0003291710084492492
+start 9 new minimum 0.000311181648461492
+start 19 new minimum 0.0002051533659772848
+Smallest sampled D^2 F(x)[y,y] / (48 * 10^12) = 0.0002051533659772848
+Convexity remains unproved.

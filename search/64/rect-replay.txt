@@ -1,0 +1,8 @@
+Number of classes 26160
+control 0 1 residual 4.116071676901447e-09
+control 1 1 residual 4.188899337227718e-09
+control 1 2 residual 4.296280181001489e-09
+control 2 2 residual 4.381227555161567e-09
+control 2 4 residual 4.3526076865246e-09
+control 4 4 residual 4.617417737348769e-09
+PASS six controls for the four-label direction family.

@@ -1,0 +1,8 @@
+PASS  trace estimate, (E Tr X^56/2)^(1/56) < 3671/20
+PASS  harmonic variance at most 3316/53599
+PASS  E V < 93/100 and pointwise curvature control constants
+PASS  11 symmetric 501-node quadrature rules, degree 500, all weights positive
+PASS  separation score lower bound T-C = 1503515832747/3276800 > 0
+PASS  integer multiplier 79034941440 and coefficient magnitudes < 2^61
+PASS  all finite checks. Coefficients are specified recursively.
+PASS  small exact reference tests only. Full form not expanded.

@@ -1,0 +1,7 @@
+block 0
+block 25
+block 50
+block 75
+block 100
+residual 8.491684473890312e-09
+PASS aligned lower bound 9 millionths

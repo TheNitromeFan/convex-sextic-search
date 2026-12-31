@@ -1,0 +1,1 @@
+PASS both base distances exceed 0.71 at a nonpositive minimum.

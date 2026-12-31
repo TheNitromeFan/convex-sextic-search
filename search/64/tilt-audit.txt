@@ -1,0 +1,3 @@
+radial arrays 0 occupied 16 32768
+radial arrays 1 occupied 30 32768
+PASS both radial expansions and monomial count 64000000

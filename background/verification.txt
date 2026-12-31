@@ -1,0 +1,4 @@
+PASS  Spherical lift and differential Gram inequalities
+PASS  n=208, p=48, N=1521520, D=120807622936, B=617344, S=793993/10
+PASS  E m < 634, E h < 617/25
+PASS  120745695616 < 120807622934, margin 61927318

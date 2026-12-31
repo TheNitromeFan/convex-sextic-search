@@ -1,0 +1,7 @@
+k 1 orbits 631 iterations 25 squared residual 2.684203e-21 proved 849 / 10^6
+k 2 orbits 1201 iterations 36 squared residual 6.762141e-21 proved 849 / 10^6
+k 3 orbits 1319 iterations 33 squared residual 5.297729e-21 proved 849 / 10^6
+k 4 orbits 1154 iterations 58 squared residual 6.309197e-21 proved 849 / 10^6
+k 5 orbits 631 iterations 29 squared residual 3.159073e-21 proved 849 / 10^6
+k 6 orbits 221 iterations 214 squared residual 2.292881e-21 proved 199 / 10^6
+PASS all two-coordinate real tensor direction spaces

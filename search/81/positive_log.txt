@@ -1,0 +1,15 @@
+Local operator identities checked for all 5 families.
+Eight-slot orbits: 299
+Exact Gram groups checked: 1
+Exact Gram groups checked: 11
+Exact Gram groups checked: 21
+Exact Gram groups checked: 31
+Exact Gram groups checked: 41
+Exact Gram groups checked: 51
+Exact Gram groups checked: 61
+Exact Gram groups checked: 70
+Gram factor entries: 61538 determinants: 1742
+Maximum integer contraction bound: 170459136
+Margin: 1957528161/200000000000 residual l1 norm: 220596666259653788776526421797609/18743072570509621853159424000000000000
+Certified lower bound: 183229865235936560706326370090898711/18743072570509621853159424000000000000
+PASS: F >= (9/1000) ||X||^6. Convexity is untested here.

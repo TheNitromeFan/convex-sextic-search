@@ -1,0 +1,3 @@
+PASS 15 lower and 15 upper blocks. Bounds on D^2F/30 on the unit spheres -901/100000 55001/100000
+PASS 15 lower and 15 upper blocks. Bounds on D^2F/30 on the unit spheres -2401/100000 17001/100000
+PASS radius 6/10^6 using the restricted margin separately verified by large81.py.

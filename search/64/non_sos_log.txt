@@ -1,0 +1,3 @@
+Positive reduced block orders [1, 1, 2, 5, 14, 41, 122]
+L(F) = -925751038691450475520
+PASS  non-SOS only. Convexity remains unproved.

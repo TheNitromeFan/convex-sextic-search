@@ -1,0 +1,265 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in,top=0.75in,bottom=0.82in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173448}
+\definecolor{teal}{HTML}{006966}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={A recursive convex non-SOS sextic in 87 variables},pdfauthor={Research note}}
+\pagestyle{empty}
+\linespread{1.045}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\head}[2]{{\small\bfseries\color{teal}SEXTIC FORMS\quad / \quad #1\hfill RATIONAL CONSTRUCTION\quad \thepage\,/\,7\par}
+\vspace{5pt}{\color{teal}\hrule height 0.7pt}\vspace{12pt}
+{\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Cat}{\operatorname{Cat}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\bbvh}{\href{https://arxiv.org/pdf/2108.06312v2}{Bandeira, Boedihardjo and van Handel}}
+\begin{document}
+\head{RESULT}{A convex non-SOS sextic in 87 variables}
+\boxtext{\textbf{Theorem.} The deterministic recursion on pages 2 and 6 specifies a rational sextic
+\[
+ F(x)=5H\left(\sum_{i=1}^{87}x_i^2\right)^3+\varepsilon G(x)
+\]
+that is convex and is not a sum of squares of real polynomials. Here $H>0$ is rational, $G$ is harmonic and $\varepsilon\in\{-1,1\}$. The construction involves no random choices.}
+\sub{How explicit is this example?}
+There are $713\,068\,356$ degree-six monomials in 87 variables. The recursion fixes one auxiliary coordinate at each step by maximizing a univariate polynomial over a set of 501 rational numbers. It uses a degree-500 polynomial score and never calls a convexity or SOS oracle. Only exact arithmetic and comparisons are needed. Its cost is prohibitive. The coefficient list has not been evaluated.
+
+The proof bounds the score once, then shows it cannot decrease at any step. The accompanying program \texttt{verify.py} checks the finite identities and inequalities supporting this proof. It does not run the recursion. Page 7 gives the final rational scaling and a separating functional.
+\sub{Tensor conventions}
+Identify degree-$j$ forms with their unique symmetric tensors $A$ via $A(x)=A[x^j]$, where the brackets denote multilinear contraction. Use Frobenius inner products. Put $n=87$, $D=\binom{n+5}{6}$, $N=\binom{n+2}{3}$, and $R(x)=\norm x^6$. Group the first and last three slots of a sextic tensor $A$ into a self-adjoint matrix $X_A$ on $\Sym^3\R^n$ of dimension $N$. This operation preserves Frobenius norms. For cubic forms $q$ we have
+\[
+ \ip{q}{X_A q}=\ip{A}{q\otimes q}=\ip{A}{q^2},
+ \qquad \Tr X_A=\ip{A}{R}.
+\]
+Indeed, $q^2$ is the symmetrization of $q\otimes q$, and the trace contracts three pairs, since $X_A$ vanishes on nonsymmetric directions in the full tensor space.
+
+The tensor of $R$ is the average of the 15 pairings of six slots into Kronecker deltas. For a standard normal vector $g$, $\E g^{\otimes6}=15R$. Consequently,
+\[
+ B=\norm R_F^2=\E\norm g^6/15=n(n+2)(n+4)/15.
+\]
+Six pairings connect all three slots across the two cubics. The other nine trace two indices in each cubic. Thus with $(\Tr q)_i=\sum_j q_{ijj}$ we have
+\[
+ \ip{q}{X_R q}=(6\norm q_F^2+9\norm{\Tr q}^2)/15\ge(2/5)\norm q_F^2.
+\]
+Call a symmetric tensor harmonic if tracing two indices gives zero, equivalently if its polynomial has Laplacian zero. Its sextic space $\mathcal H$ has dimension
+\[
+ T=D-\binom{n+3}4=710\,513\,166
+\]
+since the adjoint of the trace map is multiplication by $\norm x^2$, which is injective. In particular $\mathcal H\perp R$. Denote orthogonal projection onto $\mathcal H$ by $\Pi$.
+\newpage
+\head{DEFINITION}{The coefficient rule}
+Write $b_\alpha=\binom6\alpha=6!/\prod_i\alpha_i!$ for $|\alpha|=6$. In increasing lexicographic order on the exponent tuples $(\alpha_1,\ldots,\alpha_n)$ introduce the $D$ auxiliary coordinates $Z_\alpha$. Define
+\[
+ G=\Pi\sum_\alpha Z_\alpha x^\alpha,\qquad X=X_G .
+\]
+If the $Z_\alpha$ are independent centered normals with variance $b_\alpha$, the unprojected tensor is standard Gaussian, since $\sqrt{b_\alpha}x^\alpha$ form an orthonormal basis. Thus $G$ is standard Gaussian on $\mathcal H$ and $\E\norm G_F^2=T$. This law is used only to average polynomials.
+\sub{A polynomial score}
+For unit vectors $u,v$ let $d=d(u,v)=1+4(u^\top v)^2$. Write $\omega$ for the product of the two uniform probability measures on the unit sphere. Fix $m_0=183.55$, $h_0=6.585$, $q=500$. With the rational constant $K$ on page 5 put
+\[
+ \begin{aligned}
+ P(d)&=\frac{\sum_{i=0}^{49}(1-d/5)^i}{5(1-(4/5)^{50})},\\
+ U&=\frac{\Tr X^{56}}{2m_0^{56}},\qquad
+ V=\frac{K}{h_0^q}\int \big(P(d)\,G[u^4v^2]\big)^q\,d\omega ,\\
+ A&=1+\frac{U-1}{56}+\frac{V-1}{500},\qquad
+ C=\frac{25}2 B m_0 h_0\frac{2049}{2048},\qquad
+ J=\norm G_F^2-C A .
+ \end{aligned}
+\]
+Here $G[u^4v^2]$ contracts four slots against $u$ and two against $v$. The sphere integral produces a rational polynomial in $Z$ by the monomial rule on page 6. In particular $J$ has degree at most 500. The two nonnegative costs $U,V$ control the top matrix eigenvalue for one sign and the curvature in both signs. Pages 3--5 give $\E U<1$ and $\E V<1$. Therefore
+\[
+ \E J>T-C=\frac{1503515832747}{3276800}>0 .
+\]
+\sub{Fixing the coefficients}
+At step $\alpha$, substitute all previously fixed values in $J$ and replace $Z_\alpha$ by a scalar $t$. Average all later coordinates independently by their Gaussian moments. Call the resulting univariate polynomial $J_\alpha(t)$. Choose the \textbf{smallest maximizer} of $J_\alpha$ on the grid $\mathcal D_{b_\alpha}$ defined on page 6 and set $Z_\alpha$ to this value. Repeat until all coordinates are fixed.
+
+Each grid supports a positive quadrature rule exact through degree 500. Hence the maximum is at least the previous conditional mean. Induction gives the final $J>T-C>0$. No uncomputed sign or success assumption enters this conclusion.
+\newpage
+\head{MATRIX MOMENT}{Why the first cost has mean below one}
+Here $G$ has the Gaussian law of page 2. Write $X=\sum_i g_i A_i$ for independent standard normals $g_i$ and flattened orthonormal basis tensors $A_i$ of $\mathcal H$. We use \bbvh\ (BBvH), \emph{Matrix Concentration Inequalities and Free Probability}, arXiv:2108.06312v2, Section 5.2. Set
+\[
+ \sigma^2=\norm{\E X^2}_{\op},\quad v^2=\norm{\operatorname{Cov}(\operatorname{vec}X)}_{\op},\quad S=D/N .
+\]
+By isometry the covariance is a projector and $v^2\le1$. Adding the missing Gaussian directions only increases $\E X^2$ in semidefinite order. For the full Gaussian, in the orthonormal cubic basis $\sqrt{\binom3\alpha}x^\alpha$, the $(\alpha,\beta)$ entry is a standard normal indexed by $\alpha+\beta$ times $\sqrt{\prod_i\binom{\alpha_i+\beta_i}{\beta_i}/20}$ by counting tensor words. At fixed $\beta$ distinct rows use independent variables. The expected matrix square is diagonal with constant entry $[z^3](1-z)^{-n-3}/20=S$ by summing the variances over $\beta$, so $\sigma^2\le S$.
+
+Use $\tr$ for the trace divided by the matrix dimension and $u$ for the interpolation parameter. For replica size $b$, let $M_{r,b}(u)=\E\tr (X_u^b)^{2r}$ for the matrix of BBvH (5.1). This matrix sums $A_j\otimes(\sqrt u\,D_j^b+\sqrt{1-u}\,G_j^b)$, with the independent diagonal Gaussian and real symmetric Gaussian matrices normalized there. At $u=1$ the moment equals $\E\tr X^{2r}$. At $u=0$ it converges, as $b\to\infty$, to the free moment $U_r$ by their Corollary 4.4. We have $M_{0,b}=1$, $M_{1,b}\le S$ since the matrix variance is unchanged.
+
+For $r\ge2$ the proof of their Lemma 5.4, followed by Proposition 4.6 and Lemma 5.5, gives
+\[
+ M'_{r,b}(u)\le r\binom{2r-1}{3} S
+ \left(u+\sqrt{2/b}+(1-u)2/b\right)M_{r-2,b}(u).
+\]
+Specifically, the last sum in the proof on p.~33 is $\sum_{i=1}^{2r-3}i(2r-2-i)=\binom{2r-1}{3}$ before relaxation to $4r^3/3$. The three alignment terms in their Lemma 5.4 are bounded by $\sigma^2v^2$ times $1,\sqrt{2/b},2/b$, respectively. At $r=2$ the four remaining factors are identities and one may use exponents $(1,\infty,\infty,\infty)$ in Lemma 4.5.
+
+By BBvH (4.2), $U_r$ sums over $\Cat_r=\binom{2r}{r}/(r+1)$ noncrossing pairings of $2r$ factors. Each pair receives a common index. A single pairing contributes at most $S^r$ in absolute value. Split at the partner of the first slot. The sum $Y$ inside that pair becomes $\Phi(Y)=\sum_jA_j Y A_j$ and multiplies the outside sum. Since $\sum_j A_j^2=\E X^2$, Cauchy--Schwarz on $u^\top\Phi(Y)w$ gives $\norm{\Phi(Y)}_{\op}\le S\norm Y_{\op}$. Induct from the empty product and then take normalized trace.
+
+Integrate the derivative inequality successively from $0$ to $u$. For $j$ nested integrals with the same nonnegative integrand factor, the ordered simplex contributes $1/j!$ times the $j$th power of its integral. At $u=1$ that integral tends to $1/2$ for the parenthesized expression. Taking $b\to\infty$ in this finite upper bound yields
+\[
+ \E\tr X^{2p}\le W_p:=
+ \sum_{j=0}^{\lfloor p/2\rfloor}
+ \frac{\Cat_{p-2j}S^{p-2j}}{j!}
+ \prod_{i=0}^{j-1}\left[\frac S2(p-2i)\binom{2p-4i-1}{3}\right].
+\]
+With $N=113\,564$, $S=6279$ we have $NW_{28}<2m_0^{56}$ by rational arithmetic. Thus $\E U<1$.
+\newpage
+\head{CURVATURE ESTIMATE}{Harmonic variance and local averaging}
+For unit vectors $x,y$, set $H_G(x,y)=G[x^4y^2]/d(x,y)$. We first show
+\[
+ \Var H_G(x,y)\le\gamma/15,\qquad \gamma=49\,740/53\,599 .
+\]
+The covariance kernel of $G$ on arbitrary vectors $z,w$ is
+\[
+ K_0(z,w)=\sum_{j=0}^3 a_j (z^\top w)^{6-2j}(\norm z^2\norm w^2)^j,
+ \qquad
+ a_0=1,\quad a_j=-\frac{(8-2j)(7-2j)}{2j(n+10-2j)}a_{j-1}.
+\]
+Indeed the recurrence makes $\Delta_z K_0=0$ by direct differentiation. The correction to $(z^\top w)^6$ is a multiple of $\norm z^2$, hence orthogonal to the harmonic subspace. This gives precisely the projected Gaussian covariance kernel.
+
+Let $t=(x^\top y)^2$. The coefficient of $a^2 b^2$ in $K_0(x+ay,x+by)$ is $225\Var G[x^4y^2]$. The four terms before multiplication by $a_j$ have coefficients on $1,t,t^2$ equal to the rows of
+\[
+ \begin{pmatrix}15&120&90\\7&116&102\\5&100&120\\9&72&144\end{pmatrix}.
+\]
+Taking the weighted sum gives coefficients bounded termwise by $15\gamma(1,8,16)$. Dividing by $225(1+4t)^2$ proves the variance bound.
+
+\sub{Averaging near a maximizer}
+Fix $G$ and take unit $x,y$ maximizing $|H_G(x,y)|$. Start with the uniform probability $\omega$ on pairs of unit vectors $u,v$. Define $A_1=(u^\top x)^2$, $C_1=(v^\top y)^2$. Let $\nu$ have density $A_1^k C_1^l/(Z_k Z_l)$ relative to $\omega$, where
+\[
+ k=12n,\quad l=6n,\quad Z_j=\prod_{i=0}^{42}\frac{2i+1}{2j+2i+1},
+ \quad r_j=\frac{2j}{n+2j},\quad s=r_k\frac{2k-2}{n+2k+2}.
+\]
+Under $\omega$ each squared projection is beta distributed with parameters $1/2,(n-1)/2$, by normalizing a standard Gaussian vector. Power weighting adds any real $j\ge0$ to the first parameter. Here $(n-1)/2=43$, so the beta moment is the finite product shown. This yields the constants $Z_j$ and gives $\E_\nu uu^\top=r_k xx^\top+(1-r_k)I/n$, with the analogous formula for $v$. Thus, setting $a_*=1+4(1-r_k r_l)/n$,
+\[
+ \mu=\E_\nu d(u,v)=a_*+4r_k r_l t\le a_* d(x,y).
+\]
+Tracelessness gives $\E_\nu G[u^4v^2]=s r_l G[x^4 y^2]$. Indeed, conditioning on $A_1$, the component perpendicular to $x$ has uniform direction in dimension $n-1$. Its second and fourth moments are the identity divided by $n-1$ and the sum of the three delta pairings divided by $(n-1)(n+1)$, by Gaussian normalization. Traces vanish, so the resulting fourth-order factor is
+\[
+ \E_\nu\left[A_1^2-\frac{6A_1(1-A_1)}{n-1}+\frac{3(1-A_1)^2}{(n-1)(n+1)}\right]=s .
+\]
+\newpage
+\head{CURVATURE MOMENT}{From an average to every direction}
+Write $h=\max_{x,y}|H_G(x,y)|$ over unit vectors. Put $z=q/(q-1)$, $a=1+4(1-r_{zk}r_{zl})/n$ and let $f=d\nu/d\omega$ be the power density on page 4. For any fixed harmonic $G$, apply H\"older's inequality with exponents $q,z$ at a maximizing pair. It gives
+\[
+ s r_l\,d(x,y)\, h
+ =\left|\int H_G(u,v)\,d(u,v)\,f(u,v)\,d\omega\right|
+ \le \left(\int |H_G|^q\,d\omega\right)^{1/q}
+       \left(\int d^z f^z\,d\omega\right)^{1/z}.
+\]
+Let $\nu'$ be the probability measure with exponents $zk,zl$ in place of $k,l$. It is the normalization of $f^z\,d\omega$. The preceding second-moment formula gives $\mu'=\E_{\nu'}d\le a\,d(x,y)$. Since $1\le d\le5$, we have $d^2\le6d-5$ and
+\[
+ \E_{\nu'}d^2\le6\mu'-5\le \tfrac95(\mu')^2,
+ \qquad
+ \E_{\nu'}d^z\le(\mu')^{2-z}(\E_{\nu'}d^2)^{z-1}
+ \le (\mu')^z(9/5)^{z-1}.
+\]
+The second inequality on the left follows from $(3\mu'-5)^2\ge0$. The middle bound uses log-convexity of moments. Taking $q$th powers in the first display and using $q/z=q-1$ gives
+\[
+ h^q\le K\int |H_G|^q\,d\omega,\qquad
+ K=\frac95\left(\frac{a}{s r_l}\right)^q
+   \prod_{j\in\{k,l\}}\frac{Z_{zj}^{q-1}}{Z_j^q}.
+\]
+All the constants in $K$ are rational.
+\sub{The second cost}
+For $1\le d\le5$ the finite geometric sum on page 2 gives
+\[
+ 1\le dP(d)=\frac{1-(1-d/5)^{50}}{1-(4/5)^{50}}
+ \le g_*:=\frac1{1-(4/5)^{50}}.
+\]
+Consequently $h\le h_0 V^{1/q}$ for every harmonic $G$. Under the Gaussian law each $H_G(u,v)$ is centered normal with variance at most $\gamma/15$ by page 4. The even Gaussian moment formula and integration over $\omega$ yield
+\[
+ \E V\le K(g_*/h_0)^q(q-1)!!(\gamma/15)^{q/2}
+ <\frac{93}{100}<1.
+\]
+\boxtext{\textbf{Why these two bounds matter.} The same polynomial $V$ gives a uniform guarantee for every pair of unit vectors after the coefficients are chosen and a small average cost before any coefficient is fixed. Both facts are needed by the construction.}
+\newpage
+\head{ARITHMETIC}{Exact averaging on a rational grid}
+For a coefficient of variance $b=b_\alpha$, define
+\[
+ \mathcal D_b=\{0\}\cup
+ \left\{\frac{\pm(\lfloor c\sqrt b\rfloor+e(1+\lfloor\sqrt b\rfloor))}{256}:
+     e=\pm1,\ c\text{ in the table below}\right\}.
+\]
+These 125 integer centers and the tie rule on page 2 are part of the definition.
+\begin{center}
+\small\setlength{\tabcolsep}{3pt}\begin{tabular}{*{13}{r}}
+\hline
+51 & 101 & 152 & 203 & 254 & 304 & 355 & 406 & 457 & 507 & 558 & 609 & 660\\
+711 & 762 & 813 & 864 & 915 & 966 & 1017 & 1068 & 1119 & 1170 & 1222 & 1273 & 1324\\
+1376 & 1427 & 1479 & 1531 & 1582 & 1634 & 1686 & 1738 & 1790 & 1842 & 1894 & 1946 & 1998\\
+2051 & 2103 & 2156 & 2208 & 2261 & 2314 & 2367 & 2420 & 2473 & 2526 & 2580 & 2633 & 2687\\
+2741 & 2795 & 2849 & 2903 & 2957 & 3012 & 3067 & 3121 & 3176 & 3232 & 3287 & 3343 & 3398\\
+3454 & 3510 & 3567 & 3623 & 3680 & 3737 & 3794 & 3852 & 3910 & 3968 & 4026 & 4084 & 4143\\
+4202 & 4262 & 4321 & 4382 & 4442 & 4503 & 4564 & 4625 & 4687 & 4750 & 4812 & 4875 & 4939\\
+5003 & 5068 & 5133 & 5199 & 5265 & 5332 & 5400 & 5468 & 5537 & 5607 & 5677 & 5748 & 5821\\
+5894 & 5968 & 6044 & 6120 & 6198 & 6277 & 6358 & 6440 & 6524 & 6611 & 6699 & 6790 & 6884\\
+6982 & 7083 & 7190 & 7302 & 7422 & 7553 & 7701 & 7881\\\hline
+\end{tabular}
+\end{center}
+For $W\sim N(0,b)$ put $Y=256^2 W^2$ and $t_0<\cdots<t_{250}$ the distinct numbers $256^2 w^2$ for $w\in\mathcal D_b$. Let $D_0(t)=\prod_i(t-t_i)$. Lagrange interpolation through degree 250 gives weights
+\[
+ w_i=\frac{\E[D_0(Y)/(Y-t_i)]}{D_0'(t_i)},
+ \qquad \E Y^j=(256^2 b)^j(2j-1)!! ,
+\]
+where the quotient denotes polynomial division. The verifier checks every numerator has sign $(-1)^{250-i}$, the sign of the denominator, for every variance
+\[
+ b\in\{1,6,15,20,30,60,90,120,180,360,720\}.
+\]
+These are exactly the multiplicities from partitions of six. Thus the weights are positive and sum to one. Split each nonzero node's weight equally between its two signed preimages. Odd moments vanish by symmetry and the even moments agree through order 500. This proves the averaging property used in the recursion.
+\sub{Computing the polynomial score with rational operations}
+Averaging later variables replaces $Z_\alpha^{2j}$ by $b_\alpha^j(2j-1)!!$ and odd powers by zero. For either unit vector in the sphere integral, odd exponents also vanish and
+\[
+ \int u^{2\beta}\,d\omega=\frac{\prod_i(2\beta_i-1)!!}
+ {\prod_{j=0}^{|\beta|-1}(n+2j)},\qquad (-1)!!=1 ,
+\]
+by Gaussian normalization. The projection is\[\Pi f=\sum_{j=0}^3 c_j\norm x^{2j}\Delta^j f,\quad c_0=1,\quad c_j=-c_{j-1}/(2j(n+10-2j)).\] Applying the Laplacian confirms harmonicity and all correction terms are multiples of $\norm x^2$.
+\newpage
+\head{CERTIFICATE}{Final coefficients and separation}
+With the fixed $G,U,V,A$ of page 2, let $j$ be the least positive integer satisfying $j^{500}\ge4096^{500}V$. Set
+\[
+ w=j/4096,\qquad H=h_0 w,\qquad M=m_0\,\frac{2049 A}{2048 w}.
+\]
+Both are rational and positive. Since $A>1/2$, weighted arithmetic--geometric mean gives
+\[
+ U^{1/56}V^{1/500}\le A,\qquad
+ U^{1/56}\le1+(U-1)/56\le A+1/500<2A.
+\]
+As $w\le V^{1/500}+1/4096$, these imply $w U^{1/56}\le (2049/2048)A$. In particular $M\ge m_0 U^{1/56}$.
+
+Choose $\varepsilon=1$ if $M I-X_G$ is positive semidefinite and $\varepsilon=-1$ otherwise. This test can use rational matrices by working on all ordered triples, where the flattening is zero on the complement of symmetric tensors. Since $\Tr X_G=\ip{G}{R}=0$, the two numbers $\lambda_{\max}(X_G),\lambda_{\max}(-X_G)$ are nonnegative and the sum of their 56th powers is at most $\Tr X_G^{56}$. The smaller one is at most $m_0 U^{1/56}$. Thus $M I-\varepsilon X_G\succeq0$ in either case.
+\sub{Convexity}
+For $F=5H R+\varepsilon G$ and any unit $x,y$,
+\[
+ y^\top\nabla^2F(x)y=30\big(Hd(x,y)+\varepsilon G[x^4 y^2]\big)\ge0,
+\]
+since $H\ge h_0 V^{1/500}\ge h$. Scaling proves this everywhere. The degree-six homogeneity also gives a zero Hessian at the origin.
+\sub{The separating functional}
+Let $L=M R-(2/5)\varepsilon G$, acting by tensor inner product. Page 1 implies
+$X_L\succeq (2/5)(M I-\varepsilon X_G)\succeq0$, so $\ip L{q^2}\ge0$ for every cubic form $q$. Orthogonality and the definition of $C$ give
+\[
+ \ip L F=5BMH-\tfrac25\norm G_F^2
+ =-\tfrac25 J<-\tfrac25(T-C)<0.
+\]
+If a sextic is a sum of real polynomial squares, the highest and lowest homogeneous degrees cannot cancel in that sum. Thus all nonzero summands being squared are homogeneous cubics. The displayed strict separation rules this out. \hfill\rule{5pt}{5pt}
+\sub{An integer example}
+The grid gives $|Z_\alpha|\le31\sqrt{b_\alpha}$. By orthogonal projection, $\norm G_F\le31\sqrt D<830\,000$. Since $J>0$, $V\le500A<500\norm G_F^2/C<10^6$, so $H\le h_0(1.05+1/4096)<7$. Each coefficient of $G$ is bounded in magnitude by $\sqrt{720}\norm G_F$ in the orthonormal basis convention of page 2. Each coefficient of $R$ is at most 6.
+
+By the projection formula on page 6, the coefficients of $G$ have denominators dividing $256(2\cdot95)(4\cdot93)(6\cdot91)$. Also $5H=1317j/163840$. Their common denominator $D_*=79\,034\,941\,440$ therefore gives an integer example $D_* F$ with coefficient magnitudes below $D_*(27\cdot830\,000+210)<2^{61}$. Positive scaling preserves both conclusions.
+\end{document}

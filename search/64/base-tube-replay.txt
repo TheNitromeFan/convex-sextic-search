@@ -1,0 +1,3 @@
+PASS transverse eigenvalue and mixed derivative bounds
+PASS global base exclusion
+PASS uniform base tube 1.1401811668176763e-05

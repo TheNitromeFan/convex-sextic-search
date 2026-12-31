@@ -1,0 +1,10 @@
+HHH 36 positive pivots
+HHT 18 positive pivots
+HTH 18 positive pivots
+HTT 9 positive pivots
+THH 18 positive pivots
+THT 9 positive pivots
+TTH 9 positive pivots
+TTT 5 positive pivots
+L(F) = -34096857912820324887/343403434000000
+PASS  The sextic is not a sum of squares.

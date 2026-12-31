@@ -1,0 +1,5 @@
+PASS  positive largest eigenvalue in expectation < 3671/20
+PASS  harmonic variance at most 3316/53599
+PASS  entropy < 250 and expected curvature < 1317/200
+PASS  RHS = 1135532467797/1600 < T-1 = 710513165
+PASS  strict margin = 1288596203/1600

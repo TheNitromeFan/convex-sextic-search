@@ -1,0 +1,181 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.88in,top=0.75in,bottom=0.82in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173448}
+\definecolor{teal}{HTML}{006966}
+\definecolor{pale}{HTML}{EAF4F3}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={Convex sextics beyond sums of squares},pdfauthor={Research note}}
+\pagestyle{empty}
+\linespread{1.045}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\newcommand{\head}[2]{{\small\bfseries\color{teal}SEXTIC FORMS\quad / \quad #1\hfill 30 DEC 2026\quad \thepage\,/\,5\par}
+\vspace{5pt}{\color{teal}\hrule height 0.7pt}\vspace{12pt}
+{\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\boxtext}[1]{\par\vspace{2pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup\vspace{2pt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Cata}{\operatorname{Cat}}
+\begin{document}
+\head{LITERATURE REVIEW}{Convex sextics beyond sums of squares}
+Let $n_6$ be the least number of real variables in a globally convex homogeneous polynomial of degree six that is not a sum of squares (SOS) of real cubic forms. Convexity implies nonnegativity by the tangent inequality at the origin.
+\boxtext{\textbf{The first unresolved case I found has five variables.}
+The sources below give $5\le n_6<\infty$. Pages 3--5 give a separate, nonconstructive argument for $n_6\le208$. I found no explicit sextic counterexample in the sources reviewed.}
+\sub{What is established in small dimensions?}
+\textbf{One and two variables.} Every nonnegative binary form is SOS. Factoring over $\mathbb C$, real roots have even multiplicity and nonreal roots occur in conjugate pairs. The form is therefore $u\bar u=(\Re u)^2+(\Im u)^2$. The zero form is immediate.
+
+\textbf{Three variables.} \href{https://arxiv.org/abs/1909.07546}{Bachir El Khadir (2019)} proved a conditional result based on a conjecture about real cubic intersections. Two December 2026 works give unconditional proofs.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item[$\bullet$] \href{https://github.com/erenup/convex-ternary-sextics-sos}{Wenqi Zhu, Jingjing Wei, Kai Zou and Ping Nie} prove the SOS theorem and disprove the transverse-intersection version of Blekherman's auxiliary Conjecture 7.3. The counterexample in their title concerns that auxiliary conjecture.
+\item[$\bullet$] \href{https://arxiv.org/abs/2612.18636}{Yan Mao and Jie Wang, Theorem 1.1}, combine a polarization inequality with a topological analysis of the dual SOS cone. Their Remark 6.2 identifies the four-variable case as a next question.
+\end{itemize}
+\textbf{Four variables.} \href{https://github.com/karma012382/convex-forms-sos-46-lean4-v1/releases/tag/v1.0.0}{Kangsu Kim's December 2026 release} includes a paper and a Lean 4 proof. The \href{https://github.com/karma012382/convex-forms-sos-46-lean4-v1/blob/main/lean/ConvexSextic46/SOS.lean}{formal statement} assumes only degree-six homogeneity and global convexity on $\R^4$. The conclusion gives a finite sum of squares of homogeneous cubics, including for singular forms. I inspected the statement and release without running the Lean build.
+\sub{How far away is a counterexample?}
+\href{https://arxiv.org/pdf/0910.0656}{Grigoriy Blekherman's volume argument (2009, Theorem 1.2 and the discussion that follows)} shows that counterexamples exist for each fixed even degree at least four in sufficiently many variables. The proof is asymptotic. A counterexample in dimension $n$ yields one in every larger dimension by adding sixth powers in the new variables and restricting back to see that SOS is impossible.
+
+\sub{Where the bounds stand}
+The four-variable theorem rules out every smaller dimension as well, by introducing unused variables. I found no proof of the general five-variable case and no explicit list of coefficients for a convex non-SOS sextic in any dimension. The numerical upper bound below is my own deduction from Gaussian comparison estimates.
+
+{\small\textbf{Scope.} I searched papers and preprints, references to these works, GitHub proof releases and Zenodo records. The open cases reported here reflect that search.}
+\newpage
+\head{SEARCH IMPLICATIONS}{What to look for in five variables}
+\sub{A symmetry exclusion derived here}
+Suppose a sextic $f$ is unchanged by flipping the sign of any one coordinate. Write
+\[
+ f=\sum_i a_i x_i^6+\sum_{i\ne j} b_{ij} x_i^4x_j^2+
+                 \sum_{i<j<k} c_{ijk}x_i^2x_j^2x_k^2 .
+\]
+If $f$ is convex, then $a_i=f(e_i)\ge0$ and $b_{ij}=\tfrac12\partial_{jj}f(e_i)\ge0$ for $i\ne j$. The Hessian also gives the nonnegative quartic
+\[
+ q_i=\tfrac12\partial_{ii}f\big|_{x_i=0}
+     =\sum_{j\ne i} b_{ji}x_j^4+
+          \sum_{\substack{j<k\\j,k\ne i}}c_{\{i,j,k\}} x_j^2x_k^2,
+\]
+where the braces mean that the indices are sorted. In five variables $q_i$ is a quadratic form in four squares. Its matrix is copositive because these four squares range over the entire nonnegative orthant.
+
+By \href{https://www.math.univ-toulouse.fr/~mongeau/JBHU-copositive.pdf}{Diananda's decomposition theorem, reviewed in Section 2.2}, every copositive matrix of order at most four is a sum of a positive semidefinite matrix and an entrywise nonnegative matrix. Substitution of the squares converts the first part into squares of quadratics and the second into nonnegative multiples of square monomials. Thus $q_i$ is SOS. Counting each three-index term three times gives
+\[
+ f=\sum_i a_i x_i^6+\frac23\sum_{i\ne j} b_{ij}x_i^4x_j^2+
+                           \frac13\sum_i x_i^2 q_i .
+\]
+Every term on the right is SOS. The same exclusion holds after any invertible linear change of variables, which preserves both convexity and SOS in both directions.
+\boxtext{\textbf{Search consequence.} Every five-variable counterexample must have some odd exponents in every linear coordinate system.}
+\sub{A sufficient test for an example}
+For a sextic $p$, let $a,b$ be its minimum and maximum on the unit sphere. Put $R=(\sum_i x_i^2)^3$. By \href{https://arxiv.org/pdf/2105.08432}{James Saunderson (2021), Lemma 2.2}, the inequality
+\[
+ \sup\{\gamma:p-\gamma R\text{ is SOS}\}<3a-2b
+\]
+would make $p-(3a-2b)R$ convex and non-SOS. This is a sufficient test. The explicit 272-variable construction in that paper has degree four. Problem 5.1 asks how to raise the degree while preserving both properties.
+\sub{A distinction that changes the literature search}
+\href{https://arxiv.org/abs/1111.4587}{Ahmadi and Parrilo's classification} concerns SOS-convexity, which requires $y^\top\nabla^2 f(x)y$ to be SOS in $(x,y)$. A convex form can fail this Hessian test while $f$ itself is SOS. Ternary sextics already exhibit this distinction.
+\newpage
+\head{DERIVATION \quad 1 OF 3}{An existence bound in 208 variables}
+\textbf{Claim derived in this note.} There exists a convex non-SOS sextic in $n=208$ variables. The proof uses a random tensor and a separating functional. It does not identify a specific tensor.
+\sub{The tensor and its middle matrix}
+Identify a sextic with its unique symmetric tensor $A$ via $A(x)=A[x^6]=\ip{A}{x^{\otimes6}}$. Use the Frobenius inner product on tensors. Write $D=\binom{n+5}{6}$ and $N=\binom{n+2}{3}$ for the dimensions of sextics and cubics. Grouping the first three and last three slots gives a self-adjoint matrix $X_A$ on $H=\Sym^3\R^n$ with $\ip{q}{X_A q}=\ip{A}{q\otimes q}$. This flattening preserves Frobenius norm since both triples of slots are symmetric.
+
+The tensor of $R(x)=\norm{x}^6$ is the average over the 15 pairings of six indices into Kronecker deltas. For $g$ a standard normal vector, $\E g^{\otimes6}=15R$, so
+\[
+ B=\norm R_F^2=\E\norm g^6/15=n(n+2)(n+4)/15.
+\]
+Six pairings join the triples across all slots. The other nine trace two indices in each triple. Thus, with $(\Tr q)_i=\sum_j q_{ijj}$,
+\[
+ \ip{q}{X_R q}=\tfrac1{15}(6\norm q_F^2+9\norm{\Tr q}^2)\ge\tfrac25\norm q_F^2.
+\]
+\sub{Convexity and separation}
+Take $G$ standard Gaussian in the $(D-1)$-dimensional subspace $R^\perp$ of symmetric sextic tensors. Put $m=\norm{X_G}_{\rm op}$ and, with $x,y$ unit vectors and $c=x^\top y$, set
+\[
+ h=\max_{x,y}\frac{-G[x^4 y^2]}{1+4c^2},\qquad F=5hR+G,\qquad L=mR-\tfrac25G .
+\]
+Here $G[x^4y^2]$ means contraction with four copies of $x$ and two of $y$. Taking $y=x$ gives $h\ge0$ since $\E_g G[g^6]=15\ip{G}{R}=0$. Convexity follows from
+\[
+ y^\top\nabla^2 F(x)y=30\big(h(1+4c^2)+G[x^4 y^2]\big)\ge0
+\]
+and homogeneity. The bound on $X_R$ gives $X_L\succeq0$, so $\ip{L}{q^2}\ge0$ for every cubic form $q$ by symmetrization. Any SOS representation of a sextic uses only cubics, since the highest and lowest nonzero degrees of a sum of real squares cannot cancel.
+
+If every convex sextic were SOS, $0\le\ip{L}{F}=5Bmh-\tfrac25\norm G_F^2$. Taking square roots, averaging and applying Cauchy--Schwarz gives, for $\rho=\norm G_F$,
+\[
+ D-2<\frac{(D-1)^2}{D}\le(\E\rho)^2\le\tfrac{25}{2} B\,(\E m)(\E h).
+\]
+Indeed $(\E\rho^2)^2\le\E\rho\,\E\rho^3$ and the chi density gives $\E\rho^2=D-1$, $\E\rho^3=D\E\rho$. The next two pages bound the right side strictly below $D-2$.
+\newpage
+\head{DERIVATION \quad 2 OF 3}{Bounding the matrix norm}
+Write $X=X_G=\sum_j g_j A_j$ with independent standard normals $g_j$ and symmetric matrices $A_j$ obtained by flattening an orthonormal basis of $R^\perp$. Use normalized trace $\tr=\Tr/N$. Define
+\[
+ \sigma^2=\norm{\E X^2}_{\rm op},\qquad
+ v^2=\norm{\operatorname{Cov}(\operatorname{vec} X)}_{\rm op},\qquad S=D/N .
+\]
+Flattening is isometric, so the covariance is an orthogonal projector and $v^2\le1$. Adding the missing independent Gaussian coordinate along $R/\sqrt B$ can only increase $\E X^2$ in the semidefinite order. For this full Gaussian, use the orthonormal basis of normalized sums of tensor words with multiplicities $\alpha$, $|\alpha|=3$. The $(\alpha,\beta)$ entry is a standard Gaussian indexed by $\alpha+\beta$ times
+\[
+ \sqrt{\frac{\binom{3}{\alpha}\binom{3}{\beta}}{\binom{6}{\alpha+\beta}}}
+ =\sqrt{\frac1{20}\prod_i\binom{\alpha_i+\beta_i}{\beta_i}} .
+\]
+Different rows at fixed $\beta$ use different Gaussian coordinates. The expected square is diagonal with constant entry $[z^3](1-z)^{-n-3}/20=\binom{n+5}{3}/20=S$ by summing over $\beta$. Hence $\sigma^2\le S$.
+\sub{The particular moment comparison used here}
+Let $M_p=\E\tr X^{2p}$ and $U_p$ be the matching normalized free moment. For $p\ge2$, the proof of Theorem 2.7 in \href{https://arxiv.org/pdf/2108.06312v2}{Bandeira, Boedihardjo and van Handel (2023), p.~33}, yields
+\[
+ M_p^{2/p}\le U_p^{2/p}+\tfrac43 p^3\sigma^2v^2 .
+\]
+To see the constant, retain the intermediate bound on the difference of the $2/p$ powers in the self-adjoint case. With replica size $k$ and replica moment $M_{p,k}$, the bound there gives
+\[
+ |M_p^{2/p}-M_{p,k}^{2/p}|\le \tfrac43p^3(1+\sqrt{2/k})^2\sigma^2v^2
+\]
+by their Lemma 5.5 and $\widetilde v(X)^2=\sigma v$. Corollary 4.4 gives $M_{p,k}\to U_p$ as $k\to\infty$.
+
+By their (4.2), $U_p$ sums over $\Cata_p=\binom{2p}p/(p+1)$ noncrossing pairings of $2p$ slots, assigning a common index to paired factors $A_j$. Every contribution has absolute value at most $S^p$. Indeed, split at the partner of the first slot. The inside sum $T$ becomes $\Phi(T)=\sum_j A_j T A_j$ multiplied by the outside sum. Cauchy--Schwarz applied to $u^\top\Phi(T)w$ gives $\norm{\Phi(T)}_{\rm op}\le\sigma^2\norm T_{\rm op}$ since $\sum_j A_j^2=\E X^2$. Induction starting with the identity proves the bound, also after normalized trace.
+\sub{Numerical specialization}
+Since $m^{2p}\le N\tr X^{2p}$, with $p=48$, $N=1\,521\,520$ and $S=79\,399.3$,
+\[
+ \E m\le N^{1/96}\big(\Cata_{48}^{1/24}S^2+147456 S\big)^{1/4}<634 .
+\]
+The last comparison follows by bounding $\Cata_{48}^{1/24}<12.26$ and raising to power 96. The accompanying Python script checks the inequalities with rational arithmetic.
+\newpage
+\head{DERIVATION \quad 3 OF 3}{Controlling the negative curvature}
+On the product of two unit spheres put $t=c^2$, $d=1+4t$, $P=\Sym(x^{\otimes4}\otimes y^{\otimes2})$ with $\Sym$ averaging permutations, and $T=P/d$. The lift
+\[
+ U=\big(\sqrt{15}\,T,\sqrt{10}\,t/d\big)
+\]
+has unit norm since $15\norm P_F^2=1+8t+6t^2$ by counting overlaps of the two $y$ slots. We first verify the differential bound
+\[
+ \norm{DU[\xi,\eta]}^2\le12\norm\xi^2+10\norm\eta^2. \tag{1}
+\]
+\textbf{Planar directions.} Take $x=e_1$, $y=ce_1+se_2$, $s=\sqrt{1-t}$. For the respective tangent directions $e_2$ at $x$ and $se_1-ce_2$ at $y$, the two rows of coefficients of $d^2 DT$ in monomials $z_1^{6-i}z_2^i$, $i=0,\dots,3$, are obtained by differentiating $(x^\top z)^4(y^\top z)^2/d$,
+\[
+ \begin{pmatrix}
+ -8tcs&4t(8t-3)&40tcs&4(1-t)d\\
+ 2cs&2-12t&-10cs&0
+ \end{pmatrix}.
+\]
+Weight columns by $1/\binom6i$ in the inner product, multiply the Gram matrix by 15 and add $40t(1-t)$ to each entry for the scalar coordinate. The result is $d^4$ times the Gram matrix of $DU$. Its off-diagonal is $-20t-160t^2-320t^3$. The absolute row sums satisfy
+\[
+ \begin{aligned}
+ 12+132t+492t^2+672t^3+192t^4&\le12d^4,\\
+ 10+100t+320t^2+320t^3&\le10d^4.
+ \end{aligned}
+\]
+This proves (1) in the plane by $2|ab|\le a^2+b^2$.
+
+\textbf{Other directions.} For each $e_j$ perpendicular to the plane, $d\,DT$ has rows $(4t,8cs,4s^2)$ and $(2c,2s,0)$ on $z_1^5z_j,z_1^4z_2z_j,z_1^3z_2^2z_j$. The scalar derivative vanishes. Weights $(1/6,1/30,1/60)$ give Gram trace for $DU$ equal to $(6+32t+12t^2)/d^2\le10$. Distinct blocks are orthogonal by monomial support. Continuity covers $t=1$.
+
+\textbf{From lengths to chords.} For angular distances $a,b$ in the factors let $\ell^2=12a^2+10b^2$. Simultaneous constant-speed shortest arcs give image length at most $\ell$. If $\ell\le\pi$, the unit-sphere image chord is at most $2\sin(\ell/2)$, which is at most the weighted input chord $w=2\sqrt{12\sin^2(a/2)+10\sin^2(b/2)}$ since $\sin u/u$ decreases. For $\ell\ge\pi$, $w\ge2\ell/\pi\ge2$. Thus $\norm{\Delta T}_F\le w/\sqrt{15}$.
+
+Projection off $R$ only decreases increment variances of $-\ip{G}{T}$. By \href{https://glivshyts6.math.gatech.edu/HDP-lecture-notes.pdf}{Sudakov--Fernique (Livshyts, Theorem 5.20)}, compare on finite nets with $(\sqrt{12}\,g^\top x+\sqrt{10}\,{g'}^\top y)/\sqrt{15}$ for independent standard normal vectors. Continuity and integrable Gaussian norms allow passage to the full spheres. Since $\E\norm g\le\sqrt n$, this gives
+\[
+ \E h\le(\sqrt{12/15}+\sqrt{10/15})\sqrt{208}<24.68 .
+\]
+For $B=617\,344$ we get $\tfrac{25}2 B\cdot634\cdot24.68=120\,745\,695\,616<D-2=120\,807\,622\,934$. This contradicts page 3 and proves the claim. \hfill\rule{5pt}{5pt}
+\end{document}

@@ -1,0 +1,8 @@
+Block 0 order 1
+Block 1 order 2
+Block 2 order 5
+Block 3 order 14
+Block 4 order 41
+Block 5 order 122
+Block 6 order 365
+PASS upper bound, 177 exact coefficients and distance estimates.

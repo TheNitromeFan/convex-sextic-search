@@ -1,0 +1,21 @@
+L(F) = -14064612243957141675673/1411001411000000000000000000
+PPPP 14 positive pivots
+PPPA 13 positive pivots
+PPPT 14 positive pivots
+PPAA 14 positive pivots
+PPAT 13 positive pivots
+PPTT 14 positive pivots
+PAAA 13 positive pivots
+PAAT 14 positive pivots
+PATT 13 positive pivots
+PTTT 14 positive pivots
+AAAA 14 positive pivots
+AAAT 13 positive pivots
+AATT 14 positive pivots
+ATTT 13 positive pivots
+TTTT 14 positive pivots
+PASS  The sextic is not a sum of squares.
+Positive definite Gram blocks by order = {57: 3, 54: 3, 45: 3, 33: 3, 38: 8, 36: 8, 30: 8, 22: 8, 19: 2, 18: 2, 15: 2, 11: 2}
+PASS  h_F(V(A,B,C),Y) >= 8308/10^9 h_R(V(A,B,C),Y) for all vectors A,B,C and all tensors Y.
+Upper bound on the minimum from a single pair = 1936832164179467601804560125788334316498543/233126464913233670222602905037716996000000000000
+Convexity away from this family and its symmetry orbit remains unverified.
